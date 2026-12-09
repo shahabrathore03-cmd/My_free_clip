@@ -120,7 +120,7 @@ def export_clip(video_path, candidate, segments, output_path, srt_path, burn):
     start, end = candidate["start"], candidate["end"]
     write_srt(segments, start, end, srt_path)
     # Center-crop to vertical 9:16. This is a simple crop, not AI face tracking.
-    vf = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
+    vf = "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=black"
     if burn:
         escaped = str(Path(srt_path).resolve()).replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
         vf += f",subtitles='{escaped}':force_style='FontName=Arial,FontSize=18,Outline=2,Shadow=1,Alignment=2,MarginV=100'"
